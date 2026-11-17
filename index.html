@@ -143,6 +143,23 @@ section{scroll-margin-top:64px}
 .list .where{display:block;color:var(--secondary);font-size:15.5px;margin-top:2px}
 @media (max-width:560px){.list li{grid-template-columns:1fr;gap:2px}.list .when{padding-top:0}}
 
+/* merged employer block: one employer, roles nested under it */
+.list li.employer{display:block}
+.emp-head{display:grid;grid-template-columns:150px 1fr;gap:6px 22px}
+.emp-note{max-width:640px;line-height:1.5}
+.roles{list-style:none;margin:18px 0 2px;padding:0 0 0 172px}
+.list .roles li{display:grid;grid-template-columns:170px 1fr;gap:4px 18px;
+  padding:13px 0;border-top:1px solid var(--hairline)}
+.list .roles li:first-child{border-top:none;padding-top:2px}
+.roles .rwhen{font-size:13.5px;font-weight:600;color:var(--secondary);letter-spacing:.02em;padding-top:2px;white-space:nowrap}
+.roles .rwhat{font-weight:600;font-size:16.5px;letter-spacing:-.01em}
+@media (max-width:560px){
+  .emp-head{grid-template-columns:1fr;gap:2px}
+  .roles{padding-left:0}
+  .list .roles li{grid-template-columns:1fr;gap:2px}
+  .roles .rwhen{padding-top:0}
+}
+
 /* about */
 .about-photo{margin:0 auto 40px;max-width:820px}
 .about-photo img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.12)}
@@ -397,9 +414,17 @@ button.btn{appearance:none;-webkit-appearance:none}
     <h2>Career journey</h2>
     <p class="sub">Thirteen years, five industries, one throughline: complexity to clarity.</p>
     <ul class="list">
-      <li><span class="when">2026 – NOW</span><span><span class="what">Senior Product Manager</span><span class="where">T-Mobile &middot; <a href="https://www.mintmobile.com" target="_blank" rel="noopener">Mint Mobile</a> and <a href="https://www.ultramobile.com" target="_blank" rel="noopener">Ultra Mobile</a></span></span></li>
-      <li><span class="when">2024 – 2026</span><span><span class="what">Principal Product Manager</span><span class="where">Mint Mobile</span></span></li>
-      <li><span class="when">2022 – 2024</span><span><span class="what">Senior Product Manager</span><span class="where">Mint Mobile</span></span></li>
+      <li class="employer">
+        <div class="emp-head">
+          <span class="when">MAY 2022 – NOW</span>
+          <span><span class="what">T-Mobile</span><span class="where emp-note">Continuous service since May 2022 through <a href="https://www.mintmobile.com" target="_blank" rel="noopener">Mint Mobile</a>, acquired by and integrated into T-Mobile. Product lead for the Mint Mobile and <a href="https://www.ultramobile.com" target="_blank" rel="noopener">Ultra Mobile</a> brands.</span></span>
+        </div>
+        <ul class="roles">
+          <li><span class="rwhen">JUN 2026 – PRESENT</span><span class="rwhat">Senior Product Manager</span></li>
+          <li><span class="rwhen">MAY 2024 – JUN 2026</span><span class="rwhat">Principal Product Manager, Mint Mobile</span></li>
+          <li><span class="rwhen">MAY 2022 – MAY 2024</span><span class="rwhat">Senior Product Manager, Mint Mobile</span></li>
+        </ul>
+      </li>
       <li><span class="when">2021 – 2022</span><span><span class="what">E-Commerce Product Owner</span><span class="where">1-800-PACK-RAT</span></span></li>
       <li><span class="when">2019 – 2021</span><span><span class="what">Project Manager</span><span class="where">TriWest Healthcare Alliance &middot; Hawaii Health Information Exchange</span></span></li>
       <li><span class="when">2013 – 2019</span><span><span class="what">Business and Operations Analyst</span><span class="where">UnitedHealth Group &middot; Hewlett Packard Enterprise</span></span></li>
@@ -618,7 +643,6 @@ button.btn{appearance:none;-webkit-appearance:none}
   resumeEl.addEventListener("input",hideNote);
 })();
 </script>
-<script data-goatcounter="https://stevenki.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://stevenki.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
